@@ -4,6 +4,7 @@ import BuyBox from "../../components/BuyBox";
 import { BuyProvider, useBuy } from "../../context/BuyContext";
 import { useCart } from "../../context/CartContext";
 import { getProducts, cartItemsAction } from "../../api/api";
+import { useUser } from "../../context/UserContext";
 
 const categories = [
   "Semua",
@@ -22,6 +23,7 @@ export default function Explore() {
 }
 
 function ExploreContent() {
+  const { user } = useUser();
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("Semua");
   const [products, setProducts] = useState([]);
@@ -30,8 +32,6 @@ function ExploreContent() {
   const { buyBoxOpen, setBuyBoxOpen } = useBuy();
 
   const { setCartCount, refreshCart } = useCart();
-
-  const user = JSON.parse(localStorage.getItem("user") || "{}");
 
   // Fetch Products
   useEffect(() => {

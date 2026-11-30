@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import PageLayout from "../../layouts/PageLayout";
 import { getBalance, getWalletTransactions, topUp, transfer } from "../../api/api";
+import { useUser } from "../../context/UserContext";
 
 const initialTransactions = [
   { id: 1, type: "out", title: "Pembelian di Dapur Mama", category: "Pembelian", amount: 36000, date: "2026-11-10T12:24:00" },
@@ -163,7 +164,7 @@ const getResponseBalance = (result) => {
 };
 
 export default function Dashboard() {
-  const storedUser = JSON.parse(localStorage.getItem("user") || "{}");
+  const { user } = useUser();
 
   const [activeTab, setActiveTab] = useState("overview");
   const [balance, setBalance] = useState(0);
@@ -450,8 +451,9 @@ export default function Dashboard() {
     <PageLayout title="Dashboard">
       {/* Welcome */}
       <section className="mb-6">
+
         <p className="m-0 text-sm text-[var(--text-secondary)]">Selamat datang kembali!</p>
-        <h2 className="my-2 text-[28px] font-extrabold tracking-[-0.7px] text-[var(--text-primary)] max-sm:text-[23px]">Halo, {storedUser.name || "Customer"} 👋</h2>
+        <h2 className="my-2 text-[28px] font-extrabold tracking-[-0.7px] text-[var(--text-primary)] max-sm:text-[23px]">Halo, {user.name || "Customer"} 👋</h2>
         <p className="m-0 text-sm text-[var(--text-muted)]">
           Kelola saldo dan transaksimu dalam satu tempat.
         </p>

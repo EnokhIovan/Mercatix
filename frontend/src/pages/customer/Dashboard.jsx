@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import PageLayout from "../../layouts/PageLayout";
 import { getBalance, getWalletTransactions, topUp, transfer } from "../../api/api";
+import { useUser } from "../../context/UserContext";
 
 const initialTransactions = [
   { id: 1, type: "out", title: "Pembelian di Dapur Mama", category: "Pembelian", amount: 36000, date: "2026-11-10T12:24:00" },
@@ -163,7 +164,7 @@ const getResponseBalance = (result) => {
 };
 
 export default function Dashboard() {
-  const storedUser = JSON.parse(localStorage.getItem("user") || "{}");
+  const { user } = useUser();
 
   const [activeTab, setActiveTab] = useState("overview");
   const [balance, setBalance] = useState(0);
@@ -257,7 +258,7 @@ export default function Dashboard() {
 
         return {
           id: transaction.id,
-          type: transaction.type === "top_up" ? "in" : "out",
+          type: Number(transaction.amount) >= 0 ? "in" : "out",
           title: transaction.description || categoryMap[transaction.type] || "Transaksi",
           category: categoryMap[transaction.type] || "Transaksi",
           amount: Number(transaction.amount),
@@ -431,7 +432,7 @@ export default function Dashboard() {
 
             <div className="text-right">
               <strong className={`block text-sm font-extrabold max-sm:text-[13px] ${t.type === "in" ? "text-[var(--success)]" : "text-[var(--text-primary)]"}`}>
-                {t.type === "in" ? "+" : "−"} {formatPrice(t.amount)}
+                {Number(t.amount) < 0 ? "−" : "+"} {formatPrice(Math.abs(t.amount))}
               </strong>
               <span className="text-[11px] text-[var(--text-muted)]">Berhasil</span>
             </div>
@@ -450,8 +451,9 @@ export default function Dashboard() {
     <PageLayout title="Dashboard">
       {/* Welcome */}
       <section className="mb-6">
+
         <p className="m-0 text-sm text-[var(--text-secondary)]">Selamat datang kembali!</p>
-        <h2 className="my-2 text-[28px] font-extrabold tracking-[-0.7px] text-[var(--text-primary)] max-sm:text-[23px]">Halo, {storedUser.name || "Customer"} 👋</h2>
+        <h2 className="my-2 text-[28px] font-extrabold tracking-[-0.7px] text-[var(--text-primary)] max-sm:text-[23px]">Halo, {user.name || "Customer"} 👋</h2>
         <p className="m-0 text-sm text-[var(--text-muted)]">
           Kelola saldo dan transaksimu dalam satu tempat.
         </p>
@@ -545,6 +547,30 @@ export default function Dashboard() {
                   <span className="text-xs text-[var(--text-muted)]">{action.hint}</span>
                 </button>
               ))}
+            </div>
+          </section> */}
+
+          {/* Summary */}
+          {/* <section className="mb-10">
+            <div className="mb-5">
+              <h2 className="m-0 text-xl font-extrabold text-[var(--text-primary)]">Ringkasan Bulan Ini</h2>
+              <p className="mt-1.5 text-[13px] text-[var(--text-secondary)]">{monthLabel}</p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-5 max-sm:grid-cols-1 max-sm:gap-3">
+              <div className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-6 py-5">
+                <span className="text-[13px] text-[var(--text-secondary)]">Uang masuk</span>
+                <strong className="text-[22px] font-extrabold tracking-[-0.5px] text-[var(--success)]">
+                  {formatPrice(summary.income)}
+                </strong>
+              </div>
+
+              <div className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-6 py-5">
+                <span className="text-[13px] text-[var(--text-secondary)]">Uang keluar</span>
+                <strong className="text-[22px] font-extrabold tracking-[-0.5px] text-[var(--text-primary)]">
+                  {formatPrice(summary.expense)}
+                </strong>
+              </div>
             </div>
           </section> */}
           
