@@ -100,7 +100,7 @@ class WalletController extends Controller
 
       $merchantWallet->addBalance(
         $amount,
-        'Transfer dari user'
+        'Pembayaran dari user'
       );
     });
 

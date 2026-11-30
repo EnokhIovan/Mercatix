@@ -257,7 +257,7 @@ export default function Dashboard() {
 
         return {
           id: transaction.id,
-          type: transaction.type === "top_up" ? "in" : "out",
+          type: Number(transaction.amount) >= 0 ? "in" : "out",
           title: transaction.description || categoryMap[transaction.type] || "Transaksi",
           category: categoryMap[transaction.type] || "Transaksi",
           amount: Number(transaction.amount),
@@ -431,7 +431,7 @@ export default function Dashboard() {
 
             <div className="text-right">
               <strong className={`block text-sm font-extrabold max-sm:text-[13px] ${t.type === "in" ? "text-[var(--success)]" : "text-[var(--text-primary)]"}`}>
-                {t.type === "in" ? "+" : "−"} {formatPrice(t.amount)}
+                {Number(t.amount) < 0 ? "−" : "+"} {formatPrice(Math.abs(t.amount))}
               </strong>
               <span className="text-[11px] text-[var(--text-muted)]">Berhasil</span>
             </div>

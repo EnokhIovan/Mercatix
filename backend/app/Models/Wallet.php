@@ -34,15 +34,22 @@ class Wallet extends Model
     return $this->hasMany(WalletTransaction::class);
   }
 
-  public function addBalance($amount, $description = null, $type='top_up')
-  {
+  public function addBalance(
+    $amount,
+    $description = null,
+    $type = 'top_up'
+  ) {
     if ($amount <= 0) {
       throw ValidationException::withMessages([
         'amount' => 'Nominal harus lebih dari 0.',
       ]);
     }
 
-    return DB::transaction(function () use ($amount, $description, $type) {
+    return DB::transaction(function () use (
+      $amount,
+      $description,
+      $type
+    ) {
       $wallet = self::whereKey($this->id)
         ->lockForUpdate()
         ->firstOrFail();
@@ -57,15 +64,22 @@ class Wallet extends Model
     });
   }
 
-  public function deductBalance($amount, $description = null, $type = 'payment')
-  {
+  public function deductBalance(
+    $amount,
+    $description = null,
+    $type = 'payment'
+  ) {
     if ($amount <= 0) {
       throw ValidationException::withMessages([
         'amount' => 'Nominal harus lebih dari 0.',
       ]);
     }
 
-    return DB::transaction(function () use ($amount, $description, $type) {
+    return DB::transaction(function () use (
+      $amount,
+      $description,
+      $type
+    ) {
       $wallet = self::whereKey($this->id)
         ->lockForUpdate()
         ->firstOrFail();
@@ -80,7 +94,7 @@ class Wallet extends Model
 
       return $wallet->transactions()->create([
         'type' => $type,
-        'amount' => $amount,
+        'amount' => -$amount,
         'description' => $description,
       ]);
     });
