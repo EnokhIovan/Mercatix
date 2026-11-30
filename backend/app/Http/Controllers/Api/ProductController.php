@@ -13,7 +13,7 @@ class ProductController extends Controller
 {
   public function index()
   {
-    $products = Product::with('merchant')->get();
+    $products = Product::with('merchant')->where('is_available', true)->get();
 
     return ProductResource::collection($products);
   }
