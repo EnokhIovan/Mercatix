@@ -4,7 +4,6 @@ import {
   getMyProducts,
   createProduct,
   updateProduct,
-  deleteProduct,
 } from "../../api/api";
 
 const categories = [
@@ -259,7 +258,7 @@ export default function Product() {
         </section>
 
         {/* Search */}
-        <section>
+        {/* <section>
           <input
             type="text"
             value={search}
@@ -267,7 +266,7 @@ export default function Product() {
             placeholder="Cari nama produk..."
             className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition focus:border-[var(--primary)] sm:max-w-md"
           />
-        </section>
+        </section> */}
 
         {/* Product List */}
         <section>

@@ -17,6 +17,8 @@ Route::middleware(AuthenticateToken::class)->group(function () {
   
   Route::get('/products', [ProductController::class, 'index']);
   Route::post('/merchant/products', [ProductController::class, 'myProduct']);
+  Route::post('/merchant/product', [ProductController::class, 'createMyProduct']);
+  Route::put('/merchant/product/{id}', [ProductController::class, 'updateMyProduct']);
 
   Route::get('/cart', [CartController::class, 'index']);
   Route::post('/cart/action', [CartController::class, 'action']);
