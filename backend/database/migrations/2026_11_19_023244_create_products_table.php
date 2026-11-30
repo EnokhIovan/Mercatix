@@ -10,7 +10,9 @@ return new class extends Migration
   {
     Schema::create('products', function (Blueprint $table) {
       $table->id();
-      $table->foreignId('merchant_id')->constrained()->cascadeOnDelete();
+      $table->foreignId('merchant_id')
+        ->constrained('merchants', 'user_id')
+        ->cascadeOnDelete();
       $table->string('name');
       $table->string('category');
       $table->text('description')->nullable();

@@ -19,7 +19,7 @@ class ProductResource extends JsonResource
       'is_available' => $this->is_available,
 
       'merchant' => [
-        'id' => $this->merchant->id,
+        'id' => $this->merchant->user_id,
         'store_name' => $this->merchant->store_name,
       ],
     ];

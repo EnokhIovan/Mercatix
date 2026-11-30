@@ -16,6 +16,7 @@ export default function BuyBox({ dataProduct }) {
   const subtotal = price * quantity;
 
   const transferHandler = async () => {
+    console.log(dataProduct);
     if (!dataProduct) return;
 
     const merchantId = dataProduct.merchant?.id;

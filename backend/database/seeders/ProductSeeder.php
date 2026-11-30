@@ -68,7 +68,7 @@ class ProductSeeder extends Seeder
       Product::updateOrCreate(
         ['id' => $data['id']],
         [
-          'merchant_id' => $merchant->id,
+          'merchant_id' => $merchant->user_id,
           'name' => $data['name'],
           'category' => $data['category'],
           'price' => $data['price'],

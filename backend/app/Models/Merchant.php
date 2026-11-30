@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Merchant extends Model
 {
+  protected $primaryKey = 'user_id';
+
   protected $fillable = [
     'user_id',
     'store_name',
@@ -22,6 +24,6 @@ class Merchant extends Model
 
   public function products(): HasMany
   {
-    return $this->hasMany(Product::class);
+    return $this->hasMany(Product::class, 'merchant_id', 'user_id');
   }
 }

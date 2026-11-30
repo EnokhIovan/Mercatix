@@ -27,6 +27,6 @@ class Product extends Model
 
   public function merchant(): BelongsTo
   {
-    return $this->belongsTo(Merchant::class);
+    return $this->belongsTo(Merchant::class, 'merchant_id', 'user_id');
   }
 }

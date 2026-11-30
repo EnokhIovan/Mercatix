@@ -46,7 +46,7 @@ class WalletController extends Controller
       'merchant_id' => [
         'required',
         'integer',
-        Rule::exists('merchants', 'id'),
+        Rule::exists('merchants', 'user_id'),
       ],
       'product_id' => 'required|integer|exists:products,id',
       'description' => 'nullable|string',
